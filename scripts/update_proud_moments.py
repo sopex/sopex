@@ -24,8 +24,6 @@ from typing import Any
 START_MARKER = "<!-- PROUD-MOMENTS:START -->"
 END_MARKER = "<!-- PROUD-MOMENTS:END -->"
 
-PARTIAL_BLOCKS = ["", "▏", "▎", "▍", "▌", "▋", "▊", "▉"]
-
 
 @dataclass
 class PullRequest:
@@ -94,19 +92,6 @@ def parse_bool(raw: str | None, default: bool) -> bool:
     if raw is None or raw.strip() == "":
         return default
     return raw.strip().lower() in {"1", "true", "yes", "on"}
-
-
-def render_bar(value: int, maximum: int, width: int = 24) -> str:
-    if value <= 0 or maximum <= 0:
-        return ""
-    exact = (value / maximum) * width
-    full = int(exact)
-    rem = int(round((exact - full) * 8))
-    if rem == 8:
-        full += 1
-        rem = 0
-    bar = "█" * full + PARTIAL_BLOCKS[rem]
-    return bar if bar else "▏"
 
 
 def fetch_merged_prs(
@@ -179,12 +164,19 @@ def fetch_merged_prs(
     return repos
 
 
+def render_bar(value: int, maximum: int, width: int = 30) -> str:
+    if value <= 0 or maximum <= 0:
+        return ""
+    length = max(1, round((value / maximum) * width))
+    return "+" * length
+
+
 def render_cli_block(repos: list[RepoGroup], username: str, exclude_own_repos: bool) -> str:
     cmd = f"$ prs --author {username} --merged" + (" --external" if exclude_own_repos else "")
     if not repos:
         return f"```text\n{cmd}\n(no merged public pull requests found)\n```"
 
-    bar_width = 24
+    bar_width = 30
     max_count = max(r.count for r in repos)
     name_width = max(len(r.full_name) for r in repos)
     count_width = max(len(str(r.count)) for r in repos)
@@ -192,17 +184,17 @@ def render_cli_block(repos: list[RepoGroup], username: str, exclude_own_repos: b
     rows: list[str] = [cmd]
     for repo in repos:
         bar = render_bar(repo.count, max_count, width=bar_width)
-        rows.append(f"{repo.full_name:<{name_width}}  {bar:<{bar_width}}  {repo.count:>{count_width}}")
+        rows.append(f"{repo.full_name:<{name_width}} | {repo.count:>{count_width}} {bar}")
 
-    line_width = name_width + 2 + bar_width + 2 + count_width
+    line_width = max(len(row) for row in rows[1:])
     total_prs = sum(r.count for r in repos)
     total_repos = len(repos)
     latest_date = max((r.latest_merged_at[:10] for r in repos if r.latest_merged_at), default="")
-    summary = f"{total_prs} merged · {total_repos} {'repo' if total_repos == 1 else 'repos'}"
+    summary = f"{total_prs} merged, {total_repos} {'repo' if total_repos == 1 else 'repos'}"
     if latest_date:
-        summary += f" · last {latest_date}"
+        summary += f", last {latest_date}"
 
-    rows.append("─" * max(line_width, len(summary)))
+    rows.append("-" * max(line_width, len(summary)))
     rows.append(summary)
     return "```text\n" + "\n".join(rows) + "\n```"
 
@@ -232,7 +224,6 @@ def render_markdown_section(
             lines.append(f"- `{merged}` [`#{pr.number}`]({pr.url}) {title}")
         lines.append("")
         lines.append("</details>")
-        lines.append("")
 
     return "\n".join(lines).rstrip()
 

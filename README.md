@@ -1,21 +1,21 @@
-Maintainer of [`os-netbird`](https://github.com/opnsense/plugins/tree/master/security/netbird) for OPNsense — tag `@sopex` in [issues](https://github.com/opnsense/plugins/issues) or email [`scoon405@gmail.com`](mailto:scoon405@gmail.com).
+Maintainer of [os-netbird](https://github.com/opnsense/plugins/tree/master/security/netbird) for OPNsense. Tag `@sopex` in [issues](https://github.com/opnsense/plugins/issues) or email [scoon405@gmail.com](mailto:scoon405@gmail.com).
 
 ### Proud Moments
 
 <!-- PROUD-MOMENTS:START -->
 ```text
 $ prs --author sopex --merged --external
-opnsense/core                          ████████████████████████  59
-opnsense/plugins                       ████████▏                 20
-opnsense/docs                          ███▎                       8
-VectorCamp/vectorscan                  █▎                         3
-opnsense/rules                         █▎                         3
-NginxProxyManager/nginx-proxy-manager  ▉                          2
-NLnetLabs/unbound                      ▍                          1
-opnsense/tools                         ▍                          1
-opnsense/hostwatch                     ▍                          1
-───────────────────────────────────────────────────────────────────
-98 merged · 9 repos · last 2026-12-28
+opnsense/core                         | 59 ++++++++++++++++++++++++++++++
+opnsense/plugins                      | 20 ++++++++++
+opnsense/docs                         |  8 ++++
+VectorCamp/vectorscan                 |  3 ++
+opnsense/rules                        |  3 ++
+NginxProxyManager/nginx-proxy-manager |  2 +
+NLnetLabs/unbound                     |  1 +
+opnsense/tools                        |  1 +
+opnsense/hostwatch                    |  1 +
+-------------------------------------------------------------------------
+98 merged, 9 repos, last 2026-12-28
 ```
 
 <details>
@@ -82,7 +82,6 @@ opnsense/hostwatch                     ▍                          1
 - `2025-07-25` [`#8943`](https://redirect.github.com/opnsense/core/pull/8943) ui: Improve the picture widget on the dashboard
 
 </details>
-
 <details>
 <summary><code>opnsense/plugins</code> (20)</summary>
 
@@ -108,7 +107,6 @@ opnsense/hostwatch                     ▍                          1
 - `2025-08-05` [`#4872`](https://redirect.github.com/opnsense/plugins/pull/4872) nginx: fix PHP 8.2+ deprecation warnings
 
 </details>
-
 <details>
 <summary><code>opnsense/docs</code> (8)</summary>
 
@@ -122,7 +120,6 @@ opnsense/hostwatch                     ▍                          1
 - `2026-04-15` [`#868`](https://redirect.github.com/opnsense/docs/pull/868) thefork: fix links
 
 </details>
-
 <details>
 <summary><code>VectorCamp/vectorscan</code> (3)</summary>
 
@@ -131,7 +128,6 @@ opnsense/hostwatch                     ▍                          1
 - `2026-12-07` [`#437`](https://redirect.github.com/VectorCamp/vectorscan/pull/437) fix(cmake): only force -gdwarf-4 on FreeBSD/NetBSD in non-release builds
 
 </details>
-
 <details>
 <summary><code>opnsense/rules</code> (3)</summary>
 
@@ -140,7 +136,6 @@ opnsense/hostwatch                     ▍                          1
 - `2026-07-07` [`#25`](https://redirect.github.com/opnsense/rules/pull/25) 2026 update
 
 </details>
-
 <details>
 <summary><code>NginxProxyManager/nginx-proxy-manager</code> (2)</summary>
 
@@ -148,21 +143,18 @@ opnsense/hostwatch                     ▍                          1
 - `2025-10-26` [`#4801`](https://redirect.github.com/NginxProxyManager/nginx-proxy-manager/pull/4801) QoL: Link to dashboard 2.13
 
 </details>
-
 <details>
 <summary><code>NLnetLabs/unbound</code> (1)</summary>
 
 - `2026-11-25` [`#1557`](https://redirect.github.com/NLnetLabs/unbound/pull/1557) Close #1373: allow python and dynlib as wildcard modules in unbound-checkconf
 
 </details>
-
 <details>
 <summary><code>opnsense/tools</code> (1)</summary>
 
 - `2026-04-13` [`#505`](https://redirect.github.com/opnsense/tools/pull/505) remove zabbix 7.2 EOL
 
 </details>
-
 <details>
 <summary><code>opnsense/hostwatch</code> (1)</summary>
 
