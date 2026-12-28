@@ -1,0 +1,50 @@
+name: Update Proud Moments
+
+on:
+  schedule:
+    # Run daily at 06:00 UTC
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-proud-moments
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate Proud Moments widget
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: sopex
+          EXCLUDE_OWN_REPOS: "true"
+          # Optional comma-separated list of owner/repo to hide (e.g. "owner/repo")
+          EXCLUDE_REPOS: ""
+          # Optional comma-separated allowlist of owner/repo
+          INCLUDE_REPOS: ""
+          MAX_SVG_REPOS: "12"
+        run: python3 scripts/update_proud_moments.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/proud-moments-dark.svg assets/proud-moments-light.svg
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update proud moments"
+          git push
