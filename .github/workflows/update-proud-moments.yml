@@ -25,23 +25,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate Proud Moments widget
+      - name: Generate Proud Moments
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: sopex
           EXCLUDE_OWN_REPOS: "true"
-          # Optional comma-separated list of owner/repo to hide (e.g. "owner/repo")
+          EXCLUDE_OWNERS: "butterproject,tueye"
           EXCLUDE_REPOS: ""
-          # Optional comma-separated allowlist of owner/repo
           INCLUDE_REPOS: ""
-          MAX_SVG_REPOS: "12"
         run: python3 scripts/update_proud_moments.py
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/proud-moments-dark.svg assets/proud-moments-light.svg
+          git add README.md
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
