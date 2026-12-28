@@ -209,23 +209,17 @@ def render_markdown_section(
     username: str,
     exclude_own_repos: bool = True,
 ) -> str:
+    cli_block = render_cli_block(repos=repos, username=username, exclude_own_repos=exclude_own_repos)
     if not repos:
-        return "`0 merged public PRs`"
+        return cli_block
 
     total_prs = sum(r.count for r in repos)
-    total_repos = len(repos)
-    latest_date = max((r.latest_merged_at[:10] for r in repos if r.latest_merged_at), default="")
-    summary = f"{total_prs} merged PRs across {total_repos} {'repo' if total_repos == 1 else 'repos'}"
-    if latest_date:
-        summary += f" (last {latest_date})"
-
+    pr_word = "PR" if total_prs == 1 else "PRs"
     lines: list[str] = [
-        f"`{summary}`",
+        cli_block,
         "",
         "<details>",
-        "<summary>Full breakdown by repository</summary>",
-        "",
-        render_cli_block(repos=repos, username=username, exclude_own_repos=exclude_own_repos),
+        f"<summary>All {total_prs} merged {pr_word}</summary>",
         "",
     ]
 

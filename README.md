@@ -18,11 +18,6 @@ Networking, firewalls, and security infrastructure on FreeBSD/Linux (OPNsense, S
 ### Upstream contributions
 
 <!-- PROUD-MOMENTS:START -->
-`98 merged PRs across 9 repos (last 2026-12-28)`
-
-<details>
-<summary>Full breakdown by repository</summary>
-
 ```text
 $ prs --author sopex --merged --external
 opnsense/core                         | 59 ++++++++++++++++++++++++++++++
@@ -37,6 +32,9 @@ opnsense/hostwatch                    |  1 +
 -------------------------------------------------------------------------
 98 merged, 9 repos, last 2026-12-28
 ```
+
+<details>
+<summary>All 98 merged PRs</summary>
 
 <details>
 <summary><code>opnsense/core</code> (59)</summary>
