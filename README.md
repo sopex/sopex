@@ -8,15 +8,20 @@ Networking, firewalls, and security infrastructure on FreeBSD/Linux (OPNsense, S
 - [`CVE-2026-44194`](https://github.com/opnsense/core/security/advisories/GHSA-f59w-m967-9rf6) (`9.1 Critical`) `opnsense/core`: RCE in user management
 - [`CVE-2026-44195`](https://github.com/opnsense/core/security/advisories/GHSA-h3vx-4q27-rc42) (`5.3 Medium`) `opnsense/core`: authentication lockout bypass
 
+### Selected work
+
+- **Vectorscan `SIGILL` crash on baseline x86-64** (`VectorCamp/vectorscan` [`#436`](https://redirect.github.com/VectorCamp/vectorscan/pull/436), [`#437`](https://redirect.github.com/VectorCamp/vectorscan/pull/437)): Debugged `SIGILL` crashes on non-SSE4.2 CPUs in `FAT_RUNTIME` + SIMDe builds (triggered during Suricata MPM disk caching). Traced four SSE4.2 leaks (`ARCH_C_FLAGS` leaking `-msse4.2`, missing `SIMDE_FLAGS` on shared targets, unconditional inline-asm `crc32b`/`crc32q` in `src/crc32.c`, and `<x86intrin.h>` collisions with SIMDe). Verified 0 post-SSE2 instructions across baseline/SIMDe objects and 4,152/4,152 unit tests passing; also gated `-gdwarf-4` on FreeBSD/NetBSD release builds to drop 300 MB+ of debug info.
+- **Suricata IDS memory & reload pipeline** (`opnsense/core` [`#11320`](https://redirect.github.com/opnsense/core/pull/11320), [`#11503`](https://redirect.github.com/opnsense/core/pull/11503)): Benchmarked Vectorscan (AVX2 & SIMDe) vs Aho-Corasick across 2k–150k rules, enabled MPM disk caching, and made Vectorscan the default matcher: **-54% peak RSS** at 50k rules (-1.0 GiB) and **-80% peak RSS** at 150k rules (5.86 GiB to 1.18 GiB, up to **1.69x faster** packet scan). Followed up by streaming `installRules.py` atomically and batching `RuleCache` SQLite inserts: **-95.4% peak RSS** on cache rebuilds (544 MB to 25.2 MB, **2.0x faster**) and **-96.9%** on unchanged runs (544 MB to 17.0 MB, **5.5x faster**), with byte-for-byte identical rule output.
+- **DNS & VPN security hardening** (`NLnetLabs/unbound` [`#1557`](https://redirect.github.com/NLnetLabs/unbound/pull/1557), `opnsense/plugins` [`#6044`](https://redirect.github.com/opnsense/plugins/pull/6044), [`#6043`](https://redirect.github.com/opnsense/plugins/pull/6043), `opnsense/core` [`#11294`](https://redirect.github.com/opnsense/core/pull/11294)): Upstream C fix in `unbound-checkconf` for `python`/`dynlib` wildcard modules; added post-quantum ML-KEM support and hardened setup-key/config sync in `os-netbird`; added IPv4-mapped IPv6 (`::ffff:0:0/96`) to OPNsense Unbound default DNS rebind protection.
+
 ### Upstream contributions
 
-Selected PRs:
-- `opnsense/core` [`#11320`](https://redirect.github.com/opnsense/core/pull/11320), [`#11503`](https://redirect.github.com/opnsense/core/pull/11503): enabled Suricata MPM caching with Vectorscan as default and cut memory usage / rule cache rebuilds
-- `NLnetLabs/unbound` [`#1557`](https://redirect.github.com/NLnetLabs/unbound/pull/1557): allowed `python` and `dynlib` as wildcard modules in `unbound-checkconf`
-- `opnsense/plugins` [`#6044`](https://redirect.github.com/opnsense/plugins/pull/6044), [`#6043`](https://redirect.github.com/opnsense/plugins/pull/6043): added ML-KEM support and hardened config sync and setup key handling in `os-netbird`
-- `opnsense/core` [`#11294`](https://redirect.github.com/opnsense/core/pull/11294), [`#10067`](https://redirect.github.com/opnsense/core/pull/10067): added `::ffff:0:0/96` DNS rebind protection and `harden-below-nxdomain` in Unbound
-
 <!-- PROUD-MOMENTS:START -->
+`98 merged PRs across 9 repos (last 2026-12-28)`
+
+<details>
+<summary>Full breakdown by repository</summary>
+
 ```text
 $ prs --author sopex --merged --external
 opnsense/core                         | 59 ++++++++++++++++++++++++++++++
@@ -173,6 +178,8 @@ opnsense/hostwatch                    |  1 +
 <summary><code>opnsense/hostwatch</code> (1)</summary>
 
 - `2026-01-19` [`#18`](https://redirect.github.com/opnsense/hostwatch/pull/18) fix order of ARP/NDP movement log
+
+</details>
 
 </details>
 <!-- PROUD-MOMENTS:END -->

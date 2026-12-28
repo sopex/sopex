@@ -209,7 +209,22 @@ def render_markdown_section(
     username: str,
     exclude_own_repos: bool = True,
 ) -> str:
+    if not repos:
+        return "`0 merged public PRs`"
+
+    total_prs = sum(r.count for r in repos)
+    total_repos = len(repos)
+    latest_date = max((r.latest_merged_at[:10] for r in repos if r.latest_merged_at), default="")
+    summary = f"{total_prs} merged PRs across {total_repos} {'repo' if total_repos == 1 else 'repos'}"
+    if latest_date:
+        summary += f" (last {latest_date})"
+
     lines: list[str] = [
+        f"`{summary}`",
+        "",
+        "<details>",
+        "<summary>Full breakdown by repository</summary>",
+        "",
         render_cli_block(repos=repos, username=username, exclude_own_repos=exclude_own_repos),
         "",
     ]
@@ -225,6 +240,8 @@ def render_markdown_section(
         lines.append("")
         lines.append("</details>")
 
+    lines.append("")
+    lines.append("</details>")
     return "\n".join(lines).rstrip()
 
 
