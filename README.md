@@ -1,3 +1,5 @@
+Maintainer of [`os-netbird`](https://github.com/opnsense/plugins/tree/master/security/netbird) for OPNsense — tag `@sopex` in [issues](https://github.com/opnsense/plugins/issues) or email [`scoon405@gmail.com`](mailto:scoon405@gmail.com).
+
 ### Proud Moments
 
 <!-- PROUD-MOMENTS:START -->
