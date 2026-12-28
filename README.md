@@ -2,7 +2,7 @@ Networking, firewalls, and security infrastructure on FreeBSD/Linux (OPNsense, S
 
 > **os-netbird** maintainer ([OPNsense plugin](https://github.com/opnsense/plugins/tree/master/security/netbird)): tag `@sopex` in [issues](https://github.com/opnsense/plugins/issues) or email [scoon405@gmail.com](mailto:scoon405@gmail.com).
 
-### Security advisories
+### CVEs reported & fixed
 
 - [`CVE-2026-53581`](https://github.com/opnsense/core/security/advisories/GHSA-872g-g543-j37m) (`9.0 Critical`) `opnsense/core`: NTP write path traversal
 - [`CVE-2026-44194`](https://github.com/opnsense/core/security/advisories/GHSA-f59w-m967-9rf6) (`9.1 Critical`) `opnsense/core`: RCE in user management
@@ -14,6 +14,7 @@ Networking, firewalls, and security infrastructure on FreeBSD/Linux (OPNsense, S
 - **Suricata memory use:** made Vectorscan the default matcher, cutting peak memory by 80% vs Aho-Corasick at 150k rules (5.86 to 1.18 GiB). Streamed rule installs and batched SQLite inserts, cutting cache rebuilds from 544 to 25 MB ([`#11320`](https://redirect.github.com/opnsense/core/pull/11320), [`#11503`](https://redirect.github.com/opnsense/core/pull/11503)).
 - **Vectorscan crash on older CPUs:** traced `SIGILL` crashes to SSE4.2 instructions leaking into baseline builds, and fixed it upstream ([`#436`](https://redirect.github.com/VectorCamp/vectorscan/pull/436)).
 - **Unbound:** upstream C fix for `python`/`dynlib` modules in `unbound-checkconf` ([`#1557`](https://redirect.github.com/NLnetLabs/unbound/pull/1557)).
+- **OPNsense release tracker:** built [opnsenseupdates.eu](https://opnsenseupdates.eu) ([`sopex/opnsense-releases`](https://github.com/sopex/opnsense-releases)) with automated RSS/JSON feeds, GitHub release mirrors, and self-hosted Listmonk email alerts.
 
 ### Upstream contributions
 
@@ -23,18 +24,18 @@ $ prs --author sopex --merged --external
 opnsense/core                         | 59 ++++++++++++++++++++++++++++++
 opnsense/plugins                      | 20 ++++++++++
 opnsense/docs                         |  8 ++++
+opnsense/rules                        |  4 ++
 VectorCamp/vectorscan                 |  3 ++
-opnsense/rules                        |  3 ++
 NginxProxyManager/nginx-proxy-manager |  2 +
 NLnetLabs/unbound                     |  1 +
 opnsense/tools                        |  1 +
 opnsense/hostwatch                    |  1 +
 -------------------------------------------------------------------------
-98 merged, 9 repos, last 2026-12-28
+99 merged, 9 repos, last 2026-12-28
 ```
 
 <details>
-<summary>All 98 merged PRs</summary>
+<summary>All 99 merged PRs</summary>
 
 <details>
 <summary><code>opnsense/core</code> (59)</summary>
@@ -139,19 +140,20 @@ opnsense/hostwatch                    |  1 +
 
 </details>
 <details>
+<summary><code>opnsense/rules</code> (4)</summary>
+
+- `2026-12-28` [`#29`](https://redirect.github.com/opnsense/rules/pull/29) 2027 Update
+- `2026-11-24` [`#28`](https://redirect.github.com/opnsense/rules/pull/28) small revert of previous
+- `2026-09-05` [`#27`](https://redirect.github.com/opnsense/rules/pull/27) 2026v2
+- `2026-07-07` [`#25`](https://redirect.github.com/opnsense/rules/pull/25) 2026 update
+
+</details>
+<details>
 <summary><code>VectorCamp/vectorscan</code> (3)</summary>
 
 - `2026-12-10` [`#436`](https://redirect.github.com/VectorCamp/vectorscan/pull/436) fix(cmake,simde): prevent SSE4.2 instruction leaks into FAT_RUNTIME SIMDe and common targets
 - `2026-12-10` [`#440`](https://redirect.github.com/VectorCamp/vectorscan/pull/440) fix(build): simplify symbol cleanup and filtering in build scripts
 - `2026-12-07` [`#437`](https://redirect.github.com/VectorCamp/vectorscan/pull/437) fix(cmake): only force -gdwarf-4 on FreeBSD/NetBSD in non-release builds
-
-</details>
-<details>
-<summary><code>opnsense/rules</code> (3)</summary>
-
-- `2026-11-24` [`#28`](https://redirect.github.com/opnsense/rules/pull/28) small revert of previous
-- `2026-09-05` [`#27`](https://redirect.github.com/opnsense/rules/pull/27) 2026v2
-- `2026-07-07` [`#25`](https://redirect.github.com/opnsense/rules/pull/25) 2026 update
 
 </details>
 <details>
