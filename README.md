@@ -14,7 +14,7 @@ Networking, firewalls, and security infrastructure on FreeBSD/Linux (OPNsense, S
 - **Suricata memory use:** made Vectorscan the default matcher, cutting peak memory by 80% vs Aho-Corasick at 150k rules (5.86 to 1.18 GiB). Streamed rule installs and batched SQLite inserts, cutting cache rebuilds from 544 to 25 MB ([`#11320`](https://redirect.github.com/opnsense/core/pull/11320), [`#11503`](https://redirect.github.com/opnsense/core/pull/11503)).
 - **Vectorscan crash on older CPUs:** traced `SIGILL` crashes to SSE4.2 instructions leaking into baseline builds, and fixed it upstream ([`#436`](https://redirect.github.com/VectorCamp/vectorscan/pull/436)).
 - **Unbound:** upstream C fix for `python`/`dynlib` modules in `unbound-checkconf` ([`#1557`](https://redirect.github.com/NLnetLabs/unbound/pull/1557)).
-- **OPNsense release tracker:** built [opnsenseupdates.eu](https://opnsenseupdates.eu) ([`sopex/opnsense-releases`](https://github.com/sopex/opnsense-releases)) with automated RSS/JSON feeds, GitHub release mirrors, and self-hosted Listmonk email alerts.
+- **OPNsense release tracker:** built [opnsenseupdates.eu](https://opnsenseupdates.eu) with automated RSS/JSON feeds, GitHub release mirrors, and self-hosted Listmonk email alerts.
 
 ### Upstream contributions
 
