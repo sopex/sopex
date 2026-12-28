@@ -238,7 +238,7 @@ def update_readme(readme_path: Path, generated_md: str) -> None:
     if pattern.search(content):
         updated = pattern.sub(lambda _: replacement, content, count=1)
     else:
-        updated = content.rstrip() + f"\n\n### Proud Moments\n\n{replacement}\n"
+        updated = content.rstrip() + f"\n\n### Upstream contributions\n\n{replacement}\n"
     readme_path.write_text(updated, encoding="utf-8")
 
 

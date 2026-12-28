@@ -1,6 +1,14 @@
+Networking, firewalls, and security infrastructure on FreeBSD/Linux (OPNsense, Suricata, Unbound, NetBird/WireGuard).  
 Maintainer of [os-netbird](https://github.com/opnsense/plugins/tree/master/security/netbird) for OPNsense. Tag `@sopex` in [issues](https://github.com/opnsense/plugins/issues) or email [scoon405@gmail.com](mailto:scoon405@gmail.com).
 
-### Proud Moments
+### Upstream contributions
+
+Selected PRs:
+- `VectorCamp/vectorscan` [`#436`](https://redirect.github.com/VectorCamp/vectorscan/pull/436): prevented SSE4.2 instruction leaks into `FAT_RUNTIME` SIMDe/common targets
+- `opnsense/core` [`#11320`](https://redirect.github.com/opnsense/core/pull/11320), [`#11503`](https://redirect.github.com/opnsense/core/pull/11503): enabled Suricata MPM caching with Vectorscan as default and cut memory usage / rule cache rebuilds
+- `NLnetLabs/unbound` [`#1557`](https://redirect.github.com/NLnetLabs/unbound/pull/1557): allowed `python` and `dynlib` as wildcard modules in `unbound-checkconf`
+- `opnsense/plugins` [`#6044`](https://redirect.github.com/opnsense/plugins/pull/6044), [`#6043`](https://redirect.github.com/opnsense/plugins/pull/6043): added ML-KEM support and hardened config sync and setup key handling in `os-netbird`
+- `opnsense/core` [`#11294`](https://redirect.github.com/opnsense/core/pull/11294), [`#10067`](https://redirect.github.com/opnsense/core/pull/10067): added `::ffff:0:0/96` DNS rebind protection and `harden-below-nxdomain` in Unbound
 
 <!-- PROUD-MOMENTS:START -->
 ```text
