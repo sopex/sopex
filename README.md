@@ -2,6 +2,12 @@ Networking, firewalls, and security infrastructure on FreeBSD/Linux (OPNsense, S
 
 > **os-netbird** maintainer ([OPNsense plugin](https://github.com/opnsense/plugins/tree/master/security/netbird)): tag `@sopex` in [issues](https://github.com/opnsense/plugins/issues) or email [scoon405@gmail.com](mailto:scoon405@gmail.com).
 
+### Security advisories
+
+- [`CVE-2026-53581`](https://github.com/opnsense/core/security/advisories/GHSA-872g-g543-j37m) (`9.0 Critical`) `opnsense/core`: NTP write path traversal
+- [`CVE-2026-44194`](https://github.com/opnsense/core/security/advisories/GHSA-f59w-m967-9rf6) (`9.1 Critical`) `opnsense/core`: RCE in user management
+- [`CVE-2026-44195`](https://github.com/opnsense/core/security/advisories/GHSA-h3vx-4q27-rc42) (`5.3 Medium`) `opnsense/core`: authentication lockout bypass
+
 ### Upstream contributions
 
 Selected PRs:
